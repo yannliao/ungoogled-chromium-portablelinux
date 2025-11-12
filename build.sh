@@ -19,25 +19,25 @@ src_dir="${build_dir}/src"
 
 # clean
 # ==================================================
-echo "cleaning up directories"
-rm -rf "${src_dir}" "${build_dir}/domsubcache.tar.gz" 
-mkdir -p "${src_dir}" "${download_cache}"
+# echo "cleaning up directories"
+# rm -rf "${src_dir}" "${build_dir}/domsubcache.tar.gz" 
+# mkdir -p "${src_dir}" "${download_cache}"
 
 ## fetch sources
 # ==================================================
-if $clone;  then
-    "${main_repo}/utils/clone.py" --sysroot amd64 -o "${src_dir}"
-else
-    "${main_repo}/utils/downloads.py" retrieve -i "${main_repo}/downloads.ini" -c "${download_cache}"
-    "${main_repo}/utils/downloads.py" unpack -i "${main_repo}/downloads.ini" -c "${download_cache}" "${src_dir}"
-fi
+# if $clone;  then
+#     "${main_repo}/utils/clone.py" --sysroot amd64 -o "${src_dir}"
+# else
+#     "${main_repo}/utils/downloads.py" retrieve -i "${main_repo}/downloads.ini" -c "${download_cache}"
+#     "${main_repo}/utils/downloads.py" unpack -i "${main_repo}/downloads.ini" -c "${download_cache}" "${src_dir}"
+# fi
 mkdir -p "${src_dir}/out/Default"
 
 # prepare sources
 # ==================================================
 ## apply ungoogled-chromium patches
-"${main_repo}/utils/prune_binaries.py" "${src_dir}" "${main_repo}/pruning.list"
-"${main_repo}/utils/patches.py" apply "${src_dir}" "${main_repo}/patches"
+# "${main_repo}/utils/prune_binaries.py" "${src_dir}" "${main_repo}/pruning.list"
+# "${main_repo}/utils/patches.py" apply "${src_dir}" "${main_repo}/patches"
 "${main_repo}/utils/domain_substitution.py" apply -r "${main_repo}/domain_regex.list" -f "${main_repo}/domain_substitution.list" -c "${build_dir}/domsubcache.tar.gz" "${src_dir}"
 
 cd "${src_dir}"

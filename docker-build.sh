@@ -11,11 +11,18 @@ echo "building docker image '${IMAGE}'"
 # checkout ungoogled-chromium submodule if not present
 [ -n "$(ls -A ${BASE_DIR}/${GIT_SUBMODULE})" ] || git submodule update --init --recursive
 
+
+# match host user to avoid permission issues on bind mount
+_user_uidgid="$(id -u):$(id -g)"
+
+
 # execute build.sh within docker container
 BUILD_START=$(date)
 echo "docker build start at ${BUILD_START}"
 
-cd ${BASE_DIR} && docker run -it -v ${BASE_DIR}:/repo ${IMAGE} /bin/bash -c "/repo/build.sh $@"
+cd ${BASE_DIR} && docker run --rm -i \
+    -u ${_user_uidgid} \
+    -v ${BASE_DIR}:/repo ${IMAGE} /bin/bash -c "/repo/build.sh $@"
 
 BUILD_END=$(date)
 echo -e " => docker build start at ${BUILD_START}"
