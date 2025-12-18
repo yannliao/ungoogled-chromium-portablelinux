@@ -9,32 +9,10 @@ build_dir="${root_dir}/build"
 download_cache="${build_dir}/download_cache"
 src_dir="${build_dir}/src"
 
-# clean
-# ==================================================
-# echo "cleaning up directories"
-# rm -rf "${src_dir}" "${build_dir}/domsubcache.tar.gz" 
-# mkdir -p "${src_dir}" "${download_cache}"
+cd "${src_dir}"
 
-## fetch sources
-# ==================================================
-
-"${main_repo}/utils/downloads.py" retrieve -i "${main_repo}/downloads.ini" -c "${download_cache}"
-"${main_repo}/utils/downloads.py" unpack -i "${main_repo}/downloads.ini" -c "${download_cache}" "${src_dir}"
 
 mkdir -p "${src_dir}/out/Default"
-
-# prepare sources
-# ==================================================
-## apply ungoogled-chromium patches
-"${main_repo}/utils/prune_binaries.py" "${src_dir}" "${main_repo}/pruning.list"
-# "${main_repo}/utils/patches.py" apply "${src_dir}" "${main_repo}/patches"
-# "${main_repo}/utils/domain_substitution.py" apply -r "${main_repo}/domain_regex.list" -f "${main_repo}/domain_substitution.list" -c "${build_dir}/domsubcache.tar.gz" "${src_dir}"
-# "${main_repo}/utils/domain_substitution.py" revert -c "${build_dir}/domsubcache.tar.gz" "${src_dir}"
-
-cd "${src_dir}"
-return 0
-
-
 
 # Use the --oauth2-client-id= and --oauth2-client-secret= switches for
 # setting GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET at

@@ -22,7 +22,7 @@ echo "docker build start at ${BUILD_START}"
 
 cd ${BASE_DIR} && docker run --rm -i \
     -u ${_user_uidgid} \
-    -v ${BASE_DIR}:/repo ${IMAGE} /bin/bash -c "/repo/build.sh $@"
+    -v ${BASE_DIR}:/repo ${IMAGE} /bin/bash -c "/repo/05_build.sh $@"
 
 BUILD_END=$(date)
 echo -e " => docker build start at ${BUILD_START}"

@@ -12,9 +12,9 @@ _run_start=$(date)
 echo "docker run start at ${_run_start}"
 
 cd "${_base_dir}" && docker run --rm -i \
-    -p 28311:80 \
+    -p 28312:80 \
     -u "${_user_uidgid}" \
     -v "${_base_dir}:/data" \
-    -e RESOLUTION=800x600 \
+    -e RESOLUTION=1280x768 \
     "${_image}" /bin/bash 
 
